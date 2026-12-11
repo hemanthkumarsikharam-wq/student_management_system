@@ -29,7 +29,7 @@
             "issue_number": "Enjoy The Day "
         },
         {
-            "item_id": "Sunday Magazine",
+            "item_id": "004",
             "title": "Happy Sunday",
             "is_borrowed": false,
             "type": "magazine",

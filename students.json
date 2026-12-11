@@ -1,0 +1,20 @@
+[
+    {
+        "roll_no": 1,
+        "name": "Hemanth Kumar",
+        "age": 19,
+        "marks": 90.0
+    },
+    {
+        "roll_no": 2,
+        "name": "Satya Komali",
+        "age": 17,
+        "marks": 90.0
+    },
+    {
+        "roll_no": 3,
+        "name": "Hemsatya",
+        "age": 18,
+        "marks": 90.0
+    }
+]

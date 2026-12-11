@@ -1,1 +1,63 @@
-[]
+{
+    "items": [
+        {
+            "item_id": "",
+            "title": "1",
+            "is_borrowed": false,
+            "type": "book",
+            "author": ""
+        },
+        {
+            "item_id": "001",
+            "title": "Cute Story",
+            "is_borrowed": false,
+            "type": "book",
+            "author": "Satya"
+        },
+        {
+            "item_id": "002",
+            "title": "Sad Story ",
+            "is_borrowed": false,
+            "type": "book",
+            "author": "Hemanth"
+        },
+        {
+            "item_id": "003",
+            "title": "Holiday Magazine",
+            "is_borrowed": false,
+            "type": "magazine",
+            "issue_number": "Enjoy The Day "
+        },
+        {
+            "item_id": "Sunday Magazine",
+            "title": "Happy Sunday",
+            "is_borrowed": false,
+            "type": "magazine",
+            "issue_number": "Happy Sunday"
+        },
+        {
+            "item_id": "005",
+            "title": "Emotional Story",
+            "is_borrowed": false,
+            "type": "book",
+            "author": "Hemsatya"
+        }
+    ],
+    "members": [
+        {
+            "member_id": "001",
+            "name": "Satya",
+            "borrowed_items": []
+        },
+        {
+            "member_id": "002",
+            "name": "Hemanth",
+            "borrowed_items": []
+        },
+        {
+            "member_id": "003",
+            "name": "Hemsatya",
+            "borrowed_items": []
+        }
+    ]
+}

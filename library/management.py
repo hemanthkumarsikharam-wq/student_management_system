@@ -14,6 +14,64 @@ class Library:
     def __init__(self):
         self.items = {}
         self.members = {}
+        self._load_data()
+
+    def _load_data(self):
+        data = load_data()
+
+        for item_data in data["items"]:
+            item_type = item_data.get("type")
+            if item_type == "book":
+                item = Book(
+                    item_data["item_id"],
+                    item_data["title"],
+                    item_data["author"]
+                )
+            elif item_type == "magazine":
+                item = Magazine(
+                    item_data["item_id"],
+                    item_data["title"],
+                    item_data["issue_number"]
+                )
+            else:
+                continue
+
+            if item_data.get("is_borrowed", False):
+                item.borrow()
+            self.items[item.item_id] = item
+
+        for member_data in data["members"]:
+            member = Member(member_data["member_id"], member_data["name"])
+            for item_id in member_data.get("borrowed_items", []):
+                member.borrow_item(item_id)
+            self.members[member.member_id] = member
+
+    def _save_data(self):
+        items = []
+        for item in self.items.values():
+            item_data = {
+                "item_id": item.item_id,
+                "title": item.title,
+                "is_borrowed": item.is_borrowed
+            }
+            if isinstance(item, Book):
+                item_data["type"] = "book"
+                item_data["author"] = item.author
+            elif isinstance(item, Magazine):
+                item_data["type"] = "magazine"
+                item_data["issue_number"] = item.issue_number
+            items.append(item_data)
+
+        members = [
+            {
+                "member_id": member.member_id,
+                "name": member.name,
+                "borrowed_items": member.borrowed_items
+            }
+            for member in self.members.values()
+        ]
+
+        save_data({"items": items, "members": members})
 
     @log_action
     def add_book(self, item_id, title, author):
@@ -23,6 +81,7 @@ class Library:
 
         book = Book(item_id, title, author)
         self.items[item_id] = book
+        self._save_data()
 
         print("Book added successfully!")
 
@@ -34,6 +93,7 @@ class Library:
 
         magazine = Magazine(item_id, title, issue_number)
         self.items[item_id] = magazine
+        self._save_data()
 
         print("Magazine added successfully!")
 
@@ -44,6 +104,7 @@ class Library:
             raise ValueError("Member already exists.")
 
         self.members[member_id] = Member(member_id, name)
+        self._save_data()
 
         print("Member registered successfully!")
 
@@ -65,6 +126,7 @@ class Library:
 
         item.borrow()
         self.members[member_id].borrow_item(item_id)
+        self._save_data()
 
         print("Item issued successfully!")
         print("Loan period:", item.get_loan_period(), "days")
@@ -89,6 +151,7 @@ class Library:
 
         item.return_item()
         member.return_item(item_id)
+        self._save_data()
 
         print("Item returned successfully!")
 

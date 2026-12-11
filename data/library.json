@@ -14,7 +14,7 @@
             "type": "book",
             "author": "Satya"
         },
-        {
+        {  
             "item_id": "002",
             "title": "Sad Story ",
             "is_borrowed": false,

@@ -1,14 +1,8 @@
-<<<<<<< HEAD
 from library.management import Library
-=======
-
-from student_management.student import StudentManager
->>>>>>> 15ef4f41ded29c683c86c30a778d1f386efb01d5
 
 
 def main():
 
-<<<<<<< HEAD
     library = Library()
 
     while True:
@@ -92,47 +86,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-=======
-    manager = StudentManager()
-
-    while True:
-
-        print("\n================================")
-        print("     STUDENT MANAGEMENT SYSTEM")
-        print("================================")
-
-        print("1. Add Student")
-        print("2. View Student")
-        print("3. Search Student")
-        print("4. Update Student")
-        print("5. Delete Student")
-        print("6. Exit")
-
-        choice = input("Enter your choice: ")
-
-        if choice == "1":
-            manager.add_student()
-
-        elif choice == "2":
-            manager.view_student()
-
-        elif choice == "3":
-            manager.search_student()
-
-        elif choice == "4":
-            manager.update_student()
-
-        elif choice == "5":
-            manager.delete_student()
-
-        elif choice == "6":
-            print("Thank you for using Student Management System!")
-            break
-
-        else:
-            print("Invalid choice! Please try again.")
-
-
-if __name__ == "__main__":
-    main()
->>>>>>> 15ef4f41ded29c683c86c30a778d1f386efb01d5
